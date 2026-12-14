@@ -135,15 +135,16 @@ function applyChoice(state, choiceId) {
   state.recentEvents.push(event);
   if (state.recentEvents.length > 20) state.recentEvents.shift();
 
-  // Example deltas based on sample choices
-  if (choiceId === "1A") {
+  // Example deltas based on sample choices + next* choices
+  if (choiceId === "1A" || choiceId === "nextA") {
     adjustRelationship(state, "elaina", "damian", 18);
     state.characters.damian.intensity = Math.min(100, state.characters.damian.intensity + 12);
     state.elainaAgency += 5;
-  } else if (choiceId === "1B") {
+  } else if (choiceId === "1B" || choiceId === "nextB") {
     adjustRelationship(state, "elaina", "lenai", -15);
     state.characters.lenai.intensity = Math.min(100, state.characters.lenai.intensity + 10);
-  } else if (choiceId === "1C") {
+    state.elainaAgency += 3;
+  } else if (choiceId === "1C" || choiceId === "nextC") {
     adjustRelationship(state, "elaina", "victor", 12);
     state.characters.victor.intensity = Math.min(100, state.characters.victor.intensity + 8);
     state.elainaAgency += 8;
@@ -207,10 +208,15 @@ async function generateScene(env, state, lastChoiceId) {
   }
 
   // Fallback structured scene for testing without AI binding
+  const damianScore = state.relationships.find(r => r.to === "damian")?.score || 0;
+  const narrative = damianScore > 30
+    ? "The air between Elaina and Damian has shifted. The others feel it."
+    : "The four remain in the low light. Every word still carries weight.";
+
   return {
-    narrative: "The four remain in the low light. Elaina’s last choice still hangs in the air.",
+    narrative,
     dialogue: [
-      { character: "Damian", line: "You have my attention." },
+      { character: "Damian", line: damianScore > 30 ? "You are closer than you admit." : "You have my attention." },
       { character: "Lenai", line: "And mine." },
       { character: "Victor", line: "Whatever you decide, say it clearly." }
     ],
