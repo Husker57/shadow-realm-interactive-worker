@@ -11,3 +11,13 @@ id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 # Optional: Cloudflare AI binding for live generation
 # [ai]
 # binding = "AI"
+
+# KV namespace for persistent story state
+# Create in Cloudflare dashboard or via wrangler, then replace the id
+[[kv_namespaces]]
+binding = "STATE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Optional: Cloudflare AI binding for live generation
+# [ai]
+# binding = "AI"
