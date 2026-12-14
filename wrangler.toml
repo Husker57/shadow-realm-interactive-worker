@@ -5,3 +5,14 @@ compatibility_date = "2024-12-01"
 # Optional: Cloudflare AI binding for live generation
 # [ai]
 # binding = "AI"
+name = "shadow-realm-interactive-worker"
+main = "index.js"
+compatibility_date = "2024-12-01"
+
+[[kv_namespaces]]
+binding = "STATE"
+id = "2e79f12e5c9c4626897ddbe89309cca8"
+
+# Optional: Cloudflare AI binding for live generation
+# [ai]
+# binding = "AI"
